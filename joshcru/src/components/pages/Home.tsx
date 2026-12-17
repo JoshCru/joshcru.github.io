@@ -4,13 +4,15 @@ import profilePic from '../../image.png';
 import { contactLinks } from '../../data/links';
 import type { WorkItem } from '../../data/work';
 import WorkList from '../WorkList';
+import Timeline from '../Timeline';
+import { experience, leadership } from '../../data/experience';
 
 const selectedWork: WorkItem[] = [
   {
     title: 'AI feedback for engineering drawings',
     to: '/thesis',
     meta: 'Honours thesis',
-    desc: 'Automated assessment of engineering drawings using fine-tuned language models.',
+    desc: 'Fine-tuning GPT models to give automated feedback on engineering drawings. Awarded a Distinction.',
   },
   {
     title: 'ASX portfolio rebalancer',
@@ -27,17 +29,26 @@ const selectedWork: WorkItem[] = [
 
 const education: WorkItem[] = [
   {
-    title: 'University of New South Wales',
-    meta: '2021 –',
-    desc: 'Bachelor of Engineering (Honours) in Mechatronics / Bachelor of Computer Science',
+    title: 'Bachelor of Engineering (Honours), Robotics and Mechatronics',
+    meta: 'Aug 2026',
+    desc: 'UNSW. Honours Class 2 Division 1.',
+  },
+  {
+    title: 'Bachelor of Computer Science',
+    meta: 'Aug 2026',
+    desc: 'UNSW. Distinction.',
   },
 ];
 
 const skills: { area: string; list: string }[] = [
-  { area: 'Languages', list: 'Python, C, TypeScript, JavaScript, Rust' },
-  { area: 'Web', list: 'React, Node.js, Express, PostgreSQL' },
-  { area: 'Robotics', list: 'ROS, control systems, circuit design, Arduino' },
-  { area: 'Tools', list: 'Git, Linux, Docker, MATLAB, CAD' },
+  { area: 'Languages', list: 'JavaScript, Python, Java, C/C++, C#, SQL, PHP, Rust, PowerShell' },
+  { area: 'Web and apps', list: 'React, Node.js, Express, Firebase, WordPress, REST APIs' },
+  { area: 'Practices', list: 'Git, Docker, Jira, Agile, automated testing' },
+  { area: 'AI and ML', list: 'Fine-tuning GPT models, computer vision, Google Gemini' },
+  { area: 'Robotics', list: 'ROS2, path planning, autonomous systems' },
+  { area: 'Control', list: 'State-space modelling, MATLAB, Systems Tool Kit' },
+  { area: 'Hardware', list: 'Verilog, VHDL' },
+  { area: 'CAD', list: 'SolidWorks, AutoCAD, Fusion 360' },
 ];
 
 const Home = () => (
@@ -54,8 +65,8 @@ const Home = () => (
       <div>
         <h1>Joshua Cruzado</h1>
         <p className="lede">
-          Mechatronics engineering and computer science at UNSW. I build software that
-          works with physical systems: robotics, autonomy and applied AI.
+          Junior Software Developer at Transport for NSW, working on the Opal Travel app.
+          UNSW graduate in Robotics and Mechatronics Engineering and Computer Science.
         </p>
         <div className="link-row">
           <a className="button" href={resumePdf} target="_blank" rel="noopener noreferrer">
@@ -73,11 +84,16 @@ const Home = () => (
     <section className="section">
       <h2>About</h2>
       <p>
-        I'm studying Mechatronics Engineering and Computer Science at UNSW. Working across both
-        means I think about software in terms of the physical systems it drives, and I'm most
-        interested in robotics, autonomous systems and AI. My honours thesis uses fine-tuned language models
-        to give automated feedback on engineering drawings.
+        I studied Robotics and Mechatronics Engineering alongside Computer Science at UNSW.
+        Since then I've worked across web development, Windows automation for Defence clients
+        and now the Opal Travel app at Transport for NSW. My honours thesis fine-tuned GPT
+        models to give automated feedback on engineering drawings.
       </p>
+    </section>
+
+    <section className="section">
+      <h2>Experience</h2>
+      <Timeline roles={experience} />
     </section>
 
     <section className="section">
@@ -101,6 +117,11 @@ const Home = () => (
     <section className="section">
       <h2>Education</h2>
       <WorkList items={education} />
+    </section>
+
+    <section className="section">
+      <h2>Leadership</h2>
+      <Timeline roles={leadership} />
     </section>
   </div>
 );

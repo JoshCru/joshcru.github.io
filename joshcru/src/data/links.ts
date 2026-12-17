@@ -5,7 +5,7 @@ export interface ContactLink {
 
 // Shared by the home page and the contact page.
 export const contactLinks: ContactLink[] = [
-  { label: 'Email', href: 'mailto:joshcruzado2003@gmail.com' },
+  { label: 'Email', href: 'mailto:josh@joshcru.com' },
   { label: 'GitHub', href: 'https://github.com/joshcru' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/joshua-cruzado' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/josh-crzd/' },
 ];

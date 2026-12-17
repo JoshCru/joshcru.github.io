@@ -11,7 +11,7 @@ const Contact = () => (
           <li key={label} className="work-item">
             <span className="work-item__title">{label}</span>
             <a className="work-item__meta text-link" href={href} target="_blank" rel="noopener noreferrer">
-              {href.replace(/^mailto:|^https:\/\//, '')}
+              {href.replace(/^mailto:|^https:\/\/(www\.)?|\/$/g, '')}
             </a>
           </li>
         ))}

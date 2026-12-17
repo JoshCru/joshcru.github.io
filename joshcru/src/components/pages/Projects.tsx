@@ -10,7 +10,7 @@ const groups: ProjectGroup[] = [
   {
     name: 'Research',
     items: [
-      { title: 'AI feedback for engineering drawings', to: '/thesis', meta: 'Thesis', desc: 'Automated assessment of engineering drawings using fine-tuned language models.' },
+      { title: 'AI feedback for engineering drawings', to: '/thesis', meta: 'Thesis', desc: 'Fine-tuning GPT models to give automated feedback on engineering drawings. Awarded a Distinction.' },
     ],
   },
   {
@@ -46,7 +46,7 @@ const groups: ProjectGroup[] = [
 const Projects = () => (
   <div className="site-wrap">
     <h1>Projects</h1>
-    <p className="lede">Research, coursework and side projects from my degree at UNSW.</p>
+    <p className="lede">Research, coursework and side projects from my degrees at UNSW.</p>
 
     {groups.map(({ name, items }) => (
       <section key={name} className="section">

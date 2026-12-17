@@ -269,3 +269,121 @@ a.work-item__title:hover {
     gap: 2px;
   }
 }
+
+/* Experience timeline. Newest at the top; the line fills as you scroll down. */
+.timeline {
+  --progress: 0;
+  --rail: 15px; /* centre of the icons, from the left edge */
+
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The faint full-length line, and the darker filled part on top of it */
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: var(--rail);
+  width: 1px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.timeline::after {
+  background: var(--muted);
+  transform: scaleY(var(--progress));
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 40px 52px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__icon {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.timeline__item.is-visible .timeline__icon {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-top: 3px;
+}
+
+.timeline__title {
+  font-weight: 500;
+}
+
+.timeline__dates {
+  color: var(--faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__org {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.timeline__place {
+  color: var(--faint);
+}
+
+.timeline__points {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.timeline__points li + li {
+  margin-top: 4px;
+}
+
+/* No movement for people who have asked their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .timeline__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline::after {
+    display: none;
+  }
+}

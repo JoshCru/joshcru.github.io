@@ -4387,18 +4387,6 @@ body {
   font-style: italic;
 }
 
-.form-group input::placeholder::before,
-.form-group textarea::placeholder::before {
-  content: '"';
-  color: #a5d6ff;
-}
-
-.form-group input::placeholder::after,
-.form-group textarea::placeholder::after {
-  content: '"';
-  color: #a5d6ff;
-}
-
 .submit-button {
   background: #238636;
   color: #f0f6fc;

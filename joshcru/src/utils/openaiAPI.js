@@ -1,8 +1,8 @@
 // OpenAI API integration for fine-tuned GPT model (engineering drawing analysis)
 
-const OPENAI_API_KEY = process.env.REACT_APP_OPENAI_API_KEY;
+const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
 const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
-const FINETUNED_MODEL = process.env.REACT_APP_OPENAI_MODEL;
+const FINETUNED_MODEL = import.meta.env.VITE_OPENAI_MODEL;
 
 // Test function to check API connectivity
 export const testOpenAIConnection = async () => {
@@ -11,7 +11,7 @@ export const testOpenAIConnection = async () => {
   console.log('API Key length:', OPENAI_API_KEY ? OPENAI_API_KEY.length : 0);
 
   if (!OPENAI_API_KEY) {
-    throw new Error('No API key found. Please set REACT_APP_OPENAI_API_KEY in your .env file.');
+    throw new Error('No API key found. Please set VITE_OPENAI_API_KEY in your .env file.');
   }
 
   try {
@@ -59,7 +59,7 @@ export const analyzeDrawingWithOpenAI = async (imageData) => {
   console.log('Image data preview:', imageData ? imageData.substring(0, 50) + '...' : 'null');
 
   if (!OPENAI_API_KEY) {
-    throw new Error('OpenAI API key not configured. Please add REACT_APP_OPENAI_API_KEY to your .env file.');
+    throw new Error('OpenAI API key not configured. Please add VITE_OPENAI_API_KEY to your .env file.');
   }
 
   try {

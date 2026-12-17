@@ -1,6 +1,6 @@
 // Gemini API integration for engineering drawing analysis
 
-const GEMINI_API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent';
 
 // Test function to check API connectivity
@@ -10,7 +10,7 @@ export const testGeminiConnection = async () => {
   console.log('API Key length:', GEMINI_API_KEY ? GEMINI_API_KEY.length : 0);
   
   if (!GEMINI_API_KEY) {
-    throw new Error('No API key found. Please set REACT_APP_GEMINI_API_KEY in your .env file.');
+    throw new Error('No API key found. Please set VITE_GEMINI_API_KEY in your .env file.');
   }
 
   try {
@@ -52,7 +52,7 @@ export const analyzeDrawingWithGemini = async (imageData) => {
   console.log('Image data preview:', imageData ? imageData.substring(0, 50) + '...' : 'null');
 
   if (!GEMINI_API_KEY) {
-    throw new Error('Gemini API key not configured. Please add REACT_APP_GEMINI_API_KEY to your .env file.');
+    throw new Error('Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env file.');
   }
 
   try {

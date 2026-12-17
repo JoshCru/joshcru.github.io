@@ -8,6 +8,7 @@ import type { WorkItem } from '../../data/work';
 import WorkList from '../WorkList';
 import Timeline from '../Timeline';
 import { experience, leadership } from '../../data/experience';
+import { currently } from '../../data/currently';
 
 const selectedWork: WorkItem[] = [
   {
@@ -71,6 +72,12 @@ const Home = () => (
         <p className="lede">
           Junior Software Developer at Transport for NSW, working on the Opal Travel app.
           UNSW graduate in Robotics and Mechatronics Engineering and Computer Science.
+        </p>
+        <p className="currently">
+          <span className="currently__dot" aria-hidden="true" />
+          {currently.map((item) => (
+            <span key={item} className="currently__item">{item}</span>
+          ))}
         </p>
         <div className="link-row">
           <a className="button" href={resumePdf} target="_blank" rel="noopener noreferrer">

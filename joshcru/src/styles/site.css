@@ -7,6 +7,9 @@
   --muted: #6b6b6b;
   --faint: #a3a3a3;
   --line: #e7e7e4;
+  --accent: #2f5d50; /* deep green, used sparingly */
+  --accent-soft: rgba(47, 93, 80, 0.14);
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --measure: 680px;
 }
 
@@ -62,9 +65,12 @@
   transition: color 0.15s ease;
 }
 
-.site-nav__links a:hover,
-.site-nav__links a[aria-current='page'] {
+.site-nav__links a:hover {
   color: var(--text);
+}
+
+.site-nav__links a[aria-current='page'] {
+  color: var(--accent);
 }
 
 .site-main {
@@ -84,19 +90,19 @@
 /* Typography */
 .site h1 {
   margin: 0 0 12px;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 .site h2 {
   margin: 0 0 20px;
-  color: var(--faint);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .site p {
@@ -119,7 +125,8 @@
 }
 
 .text-link:hover {
-  border-color: var(--text);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .link-row {
@@ -150,9 +157,27 @@
   font-weight: 500;
 }
 
+/* Linked titles: turn green and slide in a small arrow on hover */
+a.work-item__title {
+  transition: color 0.2s ease;
+}
+
+a.work-item__title::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 6px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 a.work-item__title:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--accent);
+}
+
+a.work-item__title:hover::after {
+  opacity: 1;
+  transform: none;
 }
 
 .work-item__meta {
@@ -189,7 +214,7 @@ a.work-item__title:hover {
   }
 
   .site h1 {
-    font-size: 28px;
+    font-size: 36px;
   }
 
   .section {
@@ -216,8 +241,8 @@ a.work-item__title:hover {
 .button {
   padding: 6px 14px;
   border-radius: 6px;
-  background: var(--text);
-  color: var(--bg) !important;
+  background: var(--accent);
+  color: #fff !important;
   font-weight: 500;
   transition: opacity 0.15s ease;
 }
@@ -295,7 +320,7 @@ a.work-item__title:hover {
 }
 
 .timeline::after {
-  background: var(--muted);
+  background: var(--accent);
   transform: scaleY(var(--progress));
 }
 
@@ -333,8 +358,18 @@ a.work-item__title:hover {
 }
 
 .timeline__item.is-visible .timeline__icon {
-  border-color: var(--muted);
-  color: var(--text);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Hovering a role lifts its icon slightly */
+.timeline__icon {
+  transition: color 0.4s ease, border-color 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline__item:hover .timeline__icon {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--accent-soft);
 }
 
 .timeline__head {
@@ -385,5 +420,88 @@ a.work-item__title:hover {
 
   .timeline::after {
     display: none;
+  }
+}
+
+/* Selected text picks up the accent */
+.site ::selection {
+  background: var(--accent-soft);
+}
+
+/* "Currently" line under the intro, with a softly pulsing dot */
+.currently {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.currently__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.currently__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: currently-pulse 2.4s ease-out infinite;
+}
+
+@keyframes currently-pulse {
+  from { transform: scale(1); opacity: 0.5; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+.currently__item + .currently__item::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--faint);
+}
+
+/* Header fades up piece by piece when the page loads */
+.hero__photo,
+.hero h1,
+.hero .lede,
+.hero .currently,
+.hero .link-row {
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero h1 { animation-delay: 0.08s; }
+.hero .lede { animation-delay: 0.16s; }
+.hero .currently { animation-delay: 0.24s; }
+.hero .link-row { animation-delay: 0.32s; }
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__photo,
+  .hero h1,
+  .hero .lede,
+  .hero .currently,
+  .hero .link-row,
+  .currently__dot::after {
+    animation: none;
+  }
+
+  a.work-item__title::after,
+  .timeline__icon {
+    transition: none;
+  }
+
+  .timeline__item:hover .timeline__icon {
+    transform: none;
   }
 }

@@ -1,0 +1,464 @@
+/* Home page: full-screen intro, then sections that reveal as you scroll. */
+
+/* ---------- Intro: fills the first screen ---------- */
+
+.intro {
+  position: relative;
+  display: grid;
+  /* Photo on the left, text on the right */
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 40px;
+  /* Screen height minus the navigation bar above it */
+  min-height: calc(100svh - 124px);
+  padding-bottom: 80px;
+  box-sizing: border-box;
+}
+
+.intro__photo {
+  order: -1; /* comes after the text in the HTML, so screen readers hear the name first */
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line);
+}
+
+.site .intro h1 {
+  margin-bottom: 16px;
+  font-size: 56px;
+}
+
+.intro__lede {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.intro__links {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.intro__links a {
+  color: var(--muted);
+}
+
+/* Fades up piece by piece when the page loads; the photo settles in alongside */
+.intro__text > *,
+.intro__photo,
+.scroll-cue {
+  animation: intro-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro__text > :nth-child(2) { animation-delay: 0.1s; }
+.intro__text > :nth-child(3) { animation-delay: 0.2s; }
+.intro__text > :nth-child(4) { animation-delay: 0.3s; }
+.intro__photo { animation-name: intro-photo; animation-duration: 1.1s; animation-delay: 0.15s; }
+.scroll-cue { animation-delay: 1s; }
+
+@keyframes intro-photo {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* "Scroll" hint at the bottom of the first screen: a dot that runs down a short line */
+.scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-left: -30px;
+  width: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.scroll-cue__track {
+  position: relative;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.scroll-cue__track::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -8px;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scroll-cue {
+  from { transform: translateY(0); }
+  to { transform: translateY(44px); }
+}
+
+.scroll-cue:hover {
+  color: var(--accent);
+}
+
+/* ---------- Sections that reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rows inside a revealed section follow one after another */
+.reveal .work-item,
+.reveal .skills__row {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(0.15s + var(--i, 0) * 0.07s);
+}
+
+.reveal.is-visible .work-item,
+.reveal.is-visible .skills__row {
+  opacity: 1;
+  transform: none;
+}
+
+.home-section {
+  margin-top: 120px;
+}
+
+.home-section:first-of-type {
+  margin-top: 40px;
+}
+
+/* About, with the "Currently" line under it */
+.currently {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.currently__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.currently__dot::after,
+.timeline__item--current .timeline__icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.45; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.currently__item + .currently__item::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--faint);
+}
+
+/* Skills: area on the left, list on the right */
+.skills {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.skills__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.skills dt {
+  color: var(--faint);
+}
+
+.skills dd {
+  margin: 0;
+}
+
+/* ---------- Experience timeline ---------- */
+/* Newest at the top. The red line draws itself as you scroll, and each role
+   flows in: the icon pops onto the line, the text slides in and sharpens,
+   then the bullet points follow one by one. */
+
+.timeline {
+  --progress: 0;
+  --rail: 17px; /* centre of the icons, from the left edge */
+
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: var(--rail);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.timeline::after {
+  background: var(--accent);
+  transform: scaleY(var(--progress));
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 56px 60px;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__icon {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--faint);
+  transform: scale(0.4);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease,
+    color 0.5s ease 0.2s,
+    border-color 0.5s ease 0.2s,
+    box-shadow 0.25s ease;
+}
+
+.timeline__icon svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* The current role's pulse sits behind its icon */
+.timeline__item--current .timeline__icon::after {
+  z-index: 0;
+}
+
+.timeline__body {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.timeline__points li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(0.35s + var(--i, 0) * 0.09s);
+}
+
+.timeline__item.is-visible .timeline__icon {
+  transform: none;
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.timeline__item.is-visible .timeline__body {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.timeline__item.is-visible .timeline__points li {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__item:hover .timeline__icon {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px var(--accent-soft);
+}
+
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-top: 5px;
+}
+
+.timeline__title {
+  font-family: var(--serif);
+  font-size: 19px;
+}
+
+.timeline__dates {
+  color: var(--faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__item--current .timeline__dates {
+  color: var(--accent);
+}
+
+.timeline__org {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.timeline__place {
+  color: var(--faint);
+}
+
+.timeline__points {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.timeline__points li + li {
+  margin-top: 6px;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 560px) {
+  .intro {
+    min-height: calc(100svh - 100px);
+  }
+
+  /* Phones: photo above the text */
+  .intro {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+  }
+
+  .intro__photo {
+    width: 112px;
+    height: 112px;
+  }
+
+  .site .intro h1 {
+    font-size: 40px;
+  }
+
+  .intro__lede {
+    font-size: 17px;
+  }
+
+  .home-section {
+    margin-top: 88px;
+  }
+
+  .skills__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .timeline__item {
+    padding-left: 52px;
+  }
+}
+
+/* ---------- Reduced motion: show everything, move nothing ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__text > *,
+  .intro__photo,
+  .scroll-cue,
+  .scroll-cue__track::after,
+  .currently__dot::after,
+  .timeline__item--current .timeline__icon::after {
+    animation: none;
+  }
+
+  .reveal,
+  .reveal .work-item,
+  .reveal .skills__row,
+  .timeline__icon,
+  .timeline__body,
+  .timeline__points li {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline__icon {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .timeline::after {
+    display: none;
+  }
+}

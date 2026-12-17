@@ -19,7 +19,7 @@ export interface Role {
   points: string[];
 }
 
-// Most recent first (by end date, as on the résumé). Keep in step with the PDF.
+// Most recent first (by end date, as on the resume). Keep in step with the PDF.
 export const experience: Role[] = [
   {
     title: 'Junior Software Developer',

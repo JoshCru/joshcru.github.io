@@ -7,8 +7,8 @@
   --muted: #6b6b6b;
   --faint: #a3a3a3;
   --line: #e7e7e4;
-  --accent: #2f5d50; /* deep green, used sparingly */
-  --accent-soft: rgba(47, 93, 80, 0.14);
+  --accent: #921616; /* the red from the JoshCru logo, used sparingly */
+  --accent-soft: rgba(146, 22, 22, 0.14);
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --measure: 680px;
 }
@@ -42,14 +42,28 @@
 .site-nav {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   padding-top: 40px;
   padding-bottom: 40px;
   font-size: 15px;
 }
 
-.site-nav__name {
-  font-weight: 600;
+.site-nav__home {
+  display: block;
+  line-height: 0;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.site-nav__home:hover {
+  transform: scale(1.05);
+}
+
+.site-nav__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
 }
 
 .site-nav__links {
@@ -208,9 +222,12 @@ a.work-item__title:hover::after {
 
 @media (max-width: 560px) {
   .site-nav {
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 28px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+
+  .site-nav__links {
+    gap: 18px;
   }
 
   .site h1 {
@@ -222,205 +239,32 @@ a.work-item__title:hover::after {
   }
 }
 
-/* Home header: photo beside name and intro */
-.hero {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 32px;
-  align-items: start;
-}
-
-.hero__photo {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--line);
-}
-
+/* Buttons: solid for the main action, outlined for the second */
 .button {
-  padding: 6px 14px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   background: var(--accent);
   color: #fff !important;
+  font-size: 15px;
   font-weight: 500;
-  transition: opacity 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .button:hover {
-  opacity: 0.85;
+  transform: translateY(-1px);
 }
 
-.link-row {
-  align-items: center;
+.button--ghost {
+  background: transparent;
+  color: var(--accent) !important;
 }
 
-/* Skills: area on the left, list on the right */
-.skills {
-  margin: 0;
-  border-top: 1px solid var(--line);
-}
-
-.skills__row {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 24px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-
-.skills dt {
-  color: var(--faint);
-}
-
-.skills dd {
-  margin: 0;
-}
-
-@media (max-width: 560px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .hero__photo {
-    width: 88px;
-    height: 88px;
-  }
-
-  .skills__row {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-}
-
-/* Experience timeline. Newest at the top; the line fills as you scroll down. */
-.timeline {
-  --progress: 0;
-  --rail: 15px; /* centre of the icons, from the left edge */
-
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* The faint full-length line, and the darker filled part on top of it */
-.timeline::before,
-.timeline::after {
-  content: '';
-  position: absolute;
-  top: 16px;
-  bottom: 16px;
-  left: var(--rail);
-  width: 1px;
-  background: var(--line);
-  transform-origin: top;
-}
-
-.timeline::after {
-  background: var(--accent);
-  transform: scaleY(var(--progress));
-}
-
-.timeline__item {
-  position: relative;
-  padding: 0 0 40px 52px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.timeline__item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline__item.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.timeline__icon {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--muted);
-  transition: color 0.4s ease, border-color 0.4s ease;
-}
-
-.timeline__item.is-visible .timeline__icon {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Hovering a role lifts its icon slightly */
-.timeline__icon {
-  transition: color 0.4s ease, border-color 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.timeline__item:hover .timeline__icon {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px var(--accent-soft);
-}
-
-.timeline__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 16px;
-  padding-top: 3px;
-}
-
-.timeline__title {
-  font-weight: 500;
-}
-
-.timeline__dates {
-  color: var(--faint);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline__org {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.timeline__place {
-  color: var(--faint);
-}
-
-.timeline__points {
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.timeline__points li + li {
-  margin-top: 4px;
-}
-
-/* No movement for people who have asked their system for less motion */
-@media (prefers-reduced-motion: reduce) {
-  .timeline__item {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .timeline::after {
-    display: none;
-  }
+.button--ghost:hover {
+  background: var(--accent-soft);
 }
 
 /* Selected text picks up the accent */
@@ -428,80 +272,15 @@ a.work-item__title:hover::after {
   background: var(--accent-soft);
 }
 
-/* "Currently" line under the intro, with a softly pulsing dot */
-.currently {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.currently__dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.currently__dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: currently-pulse 2.4s ease-out infinite;
-}
-
-@keyframes currently-pulse {
-  from { transform: scale(1); opacity: 0.5; }
-  to { transform: scale(3); opacity: 0; }
-}
-
-.currently__item + .currently__item::before {
-  content: '·';
-  margin-right: 10px;
-  color: var(--faint);
-}
-
-/* Header fades up piece by piece when the page loads */
-.hero__photo,
-.hero h1,
-.hero .lede,
-.hero .currently,
-.hero .link-row {
-  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.hero h1 { animation-delay: 0.08s; }
-.hero .lede { animation-delay: 0.16s; }
-.hero .currently { animation-delay: 0.24s; }
-.hero .link-row { animation-delay: 0.32s; }
-
-@keyframes hero-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero__photo,
-  .hero h1,
-  .hero .lede,
-  .hero .currently,
-  .hero .link-row,
-  .currently__dot::after {
-    animation: none;
-  }
-
   a.work-item__title::after,
-  .timeline__icon {
+  .site-nav__home,
+  .button {
     transition: none;
   }
 
-  .timeline__item:hover .timeline__icon {
+  .site-nav__home:hover,
+  .button:hover {
     transform: none;
   }
 }

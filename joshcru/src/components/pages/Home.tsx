@@ -1,14 +1,17 @@
+import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import resumePdf from '../../JoshuaCruzado.pdf';
-// Shown at 112px; the build makes 1x, 2x and 3x WebP copies from the original.
-import profilePic from '../../image.png?w=224&format=webp&quality=80&imagetools';
-import profileSrcSet from '../../image.png?w=112;224;336&format=webp&quality=80&as=srcset&imagetools';
+// Shown at up to 184px; the build makes WebP copies from the original for each screen density.
+import profilePic from '../../image.png?w=368&format=webp&quality=80&imagetools';
+import profileSrcSet from '../../image.png?w=184;368;552&format=webp&quality=80&as=srcset&imagetools';
 import { contactLinks } from '../../data/links';
 import type { WorkItem } from '../../data/work';
-import WorkList from '../WorkList';
-import Timeline from '../Timeline';
 import { experience, leadership } from '../../data/experience';
 import { currently } from '../../data/currently';
+import { useReveal } from '../../hooks/useReveal';
+import WorkList from '../WorkList';
+import Timeline from '../Timeline';
+import '../../styles/home.css';
 
 const selectedWork: WorkItem[] = [
   {
@@ -54,24 +57,78 @@ const skills: { area: string; list: string }[] = [
   { area: 'CAD', list: 'SolidWorks, AutoCAD, Fusion 360' },
 ];
 
-const Home = () => (
-  <div className="site-wrap">
-    <header className="hero">
-      <img
-        className="hero__photo"
-        src={profilePic}
-        srcSet={profileSrcSet}
-        sizes="112px"
-        alt="Joshua Cruzado"
-        width={112}
-        height={112}
-        decoding="async"
-      />
-      <div>
-        <h1>Joshua Cruzado</h1>
-        <p className="lede">
-          Junior Software Developer at Transport for NSW, working on the Opal Travel app.
-          UNSW graduate in Robotics and Mechatronics Engineering and Computer Science.
+const email = contactLinks.find((link) => link.label === 'Email');
+const profiles = contactLinks.filter((link) => link.label !== 'Email');
+
+const scrollToExperience = () =>
+  document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+
+const Home = () => {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useReveal(pageRef);
+
+  return (
+    <div className="site-wrap" ref={pageRef}>
+      {/* First screen: photo, name, one line about me, and what to do next. */}
+      <header className="intro">
+        <div className="intro__text">
+          <h1>Joshua Cruzado</h1>
+          <p className="intro__lede">
+            Software developer at Transport for NSW, building the Opal Travel app.
+          </p>
+          <div className="intro__actions">
+            <a className="button" href={resumePdf} target="_blank" rel="noopener noreferrer">
+              View resume
+            </a>
+            {email && (
+              <a className="button button--ghost" href={email.href}>
+                Get in touch
+              </a>
+            )}
+          </div>
+          <div className="intro__links">
+            {profiles.map(({ label, href }) => (
+              <a key={label} className="text-link" href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <img
+          className="intro__photo"
+          src={profilePic}
+          srcSet={profileSrcSet}
+          sizes="(max-width: 560px) 112px, 184px"
+          alt="Joshua Cruzado"
+          width={184}
+          height={184}
+          decoding="async"
+        />
+        <button type="button" className="scroll-cue" onClick={scrollToExperience}>
+          Scroll
+          <span className="scroll-cue__track" aria-hidden="true" />
+        </button>
+      </header>
+
+      {/* Everything below reveals as it scrolls into view. */}
+      <section id="experience" className="home-section reveal">
+        <h2>Experience</h2>
+        <Timeline roles={experience} />
+      </section>
+
+      <section className="home-section reveal">
+        <h2>Selected work</h2>
+        <WorkList items={selectedWork} />
+        <Link className="more-link" to="/projects">All projects →</Link>
+      </section>
+
+      <section className="home-section reveal">
+        <h2>About</h2>
+        <p>
+          I studied Robotics and Mechatronics Engineering alongside Computer Science at UNSW.
+          Since then I've worked across web development, Windows automation for Defence clients
+          and now the Opal Travel app at Transport for NSW. My honours thesis fine-tuned GPT
+          models to give automated feedback on engineering drawings.
         </p>
         <p className="currently">
           <span className="currently__dot" aria-hidden="true" />
@@ -79,62 +136,31 @@ const Home = () => (
             <span key={item} className="currently__item">{item}</span>
           ))}
         </p>
-        <div className="link-row">
-          <a className="button" href={resumePdf} target="_blank" rel="noopener noreferrer">
-            Résumé
-          </a>
-          {contactLinks.map(({ label, href }) => (
-            <a key={label} className="text-link" href={href} target="_blank" rel="noopener noreferrer">
-              {label}
-            </a>
+      </section>
+
+      <section className="home-section reveal">
+        <h2>Skills</h2>
+        <dl className="skills">
+          {skills.map(({ area, list }, i) => (
+            <div key={area} className="skills__row" style={{ '--i': i } as CSSProperties}>
+              <dt>{area}</dt>
+              <dd>{list}</dd>
+            </div>
           ))}
-        </div>
-      </div>
-    </header>
+        </dl>
+      </section>
 
-    <section className="section">
-      <h2>About</h2>
-      <p>
-        I studied Robotics and Mechatronics Engineering alongside Computer Science at UNSW.
-        Since then I've worked across web development, Windows automation for Defence clients
-        and now the Opal Travel app at Transport for NSW. My honours thesis fine-tuned GPT
-        models to give automated feedback on engineering drawings.
-      </p>
-    </section>
+      <section className="home-section reveal">
+        <h2>Education</h2>
+        <WorkList items={education} />
+      </section>
 
-    <section className="section">
-      <h2>Experience</h2>
-      <Timeline roles={experience} />
-    </section>
-
-    <section className="section">
-      <h2>Selected work</h2>
-      <WorkList items={selectedWork} />
-      <Link className="more-link" to="/projects">All projects →</Link>
-    </section>
-
-    <section className="section">
-      <h2>Skills</h2>
-      <dl className="skills">
-        {skills.map(({ area, list }) => (
-          <div key={area} className="skills__row">
-            <dt>{area}</dt>
-            <dd>{list}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section className="section">
-      <h2>Education</h2>
-      <WorkList items={education} />
-    </section>
-
-    <section className="section">
-      <h2>Leadership</h2>
-      <Timeline roles={leadership} />
-    </section>
-  </div>
-);
+      <section className="home-section reveal">
+        <h2>Leadership</h2>
+        <Timeline roles={leadership} />
+      </section>
+    </div>
+  );
+};
 
 export default Home;

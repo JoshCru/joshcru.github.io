@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import type { Role } from '../data/experience';
 
 interface TimelineProps {
@@ -8,12 +8,13 @@ interface TimelineProps {
 /**
  * A vertical timeline, newest at the top.
  *
- * Two scroll effects, both subtle:
- *  - Each role fades and slides in as it enters the screen (IntersectionObserver).
+ * Two scroll effects:
+ *  - Each role flows in as it enters the screen (IntersectionObserver adds is-visible):
+ *    the icon pops onto the line, the text slides in, then the bullet points follow.
  *  - The line down the left fills in as you scroll past it, so it reads as moving
  *    back through time. Its length is the CSS variable --progress (0 to 1).
  *
- * Both are switched off for people who ask their system for reduced motion (see site.css).
+ * Both are switched off for people who ask their system for reduced motion (see home.css).
  */
 const Timeline = ({ roles }: TimelineProps) => {
   const listRef = useRef<HTMLOListElement>(null);
@@ -63,26 +64,35 @@ const Timeline = ({ roles }: TimelineProps) => {
 
   return (
     <ol className="timeline" ref={listRef}>
-      {roles.map(({ title, org, place, dates, icon: Icon, points }) => (
-        <li key={`${title}-${org}`} className="timeline__item">
-          <span className="timeline__icon" aria-hidden="true">
-            <Icon size={16} strokeWidth={1.75} />
-          </span>
-          <div className="timeline__head">
-            <span className="timeline__title">{title}</span>
-            <span className="timeline__dates">{dates}</span>
-          </div>
-          <div className="timeline__org">
-            {org}
-            {place && <span className="timeline__place"> · {place}</span>}
-          </div>
-          <ul className="timeline__points">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
+      {roles.map(({ title, org, place, dates, icon: Icon, points }) => {
+        // A role still running gets a softly pulsing icon.
+        const current = dates.endsWith('Present');
+        return (
+          <li
+            key={`${title}-${org}`}
+            className={`timeline__item${current ? ' timeline__item--current' : ''}`}
+          >
+            <span className="timeline__icon" aria-hidden="true">
+              <Icon size={17} strokeWidth={1.75} />
+            </span>
+            <div className="timeline__body">
+              <div className="timeline__head">
+                <span className="timeline__title">{title}</span>
+                <span className="timeline__dates">{dates}</span>
+              </div>
+              <div className="timeline__org">
+                {org}
+                {place && <span className="timeline__place"> · {place}</span>}
+              </div>
+              <ul className="timeline__points">
+                {points.map((point, i) => (
+                  <li key={point} style={{ '--i': i } as CSSProperties}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 };

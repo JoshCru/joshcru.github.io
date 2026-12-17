@@ -4,6 +4,9 @@ import Home from './components/pages/Home';
 import Projects from './components/pages/Projects';
 import Contact from './components/pages/Contact';
 import './styles/site.css';
+// Logo shown at 44px; the build makes 1x, 2x and 3x WebP copies from the original.
+import logo from './JoshCru.jpg?w=88&format=webp&quality=82&imagetools';
+import logoSrcSet from './JoshCru.jpg?w=44;88;132&format=webp&quality=82&as=srcset&imagetools';
 
 // The thesis and the rebalancer are large and rarely visited, so they (and the
 // old App.css they use) are only downloaded when someone opens them.
@@ -12,7 +15,17 @@ const RebalanceCalculator = lazy(() => import('./components/pages/RebalanceCalcu
 
 const SiteNav = () => (
   <header className="site-wrap site-nav">
-    <Link to="/" className="site-nav__name">Joshua Cruzado</Link>
+    <Link to="/" className="site-nav__home" aria-label="Joshua Cruzado, home">
+      <img
+        className="site-nav__logo"
+        src={logo}
+        srcSet={logoSrcSet}
+        sizes="44px"
+        alt=""
+        width={44}
+        height={44}
+      />
+    </Link>
     <ul className="site-nav__links">
       <li><NavLink to="/projects">Projects</NavLink></li>
       <li><NavLink to="/thesis">Thesis</NavLink></li>

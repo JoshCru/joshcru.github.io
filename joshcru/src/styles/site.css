@@ -9,7 +9,7 @@
   --line: #e7e7e4;
   --accent: #2f5d50; /* deep green, used sparingly */
   --accent-soft: rgba(47, 93, 80, 0.14);
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --measure: 680px;
 }
 
@@ -91,16 +91,16 @@
 .site h1 {
   margin: 0 0 12px;
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .site h2 {
   margin: 0 0 20px;
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1.2;
 }
@@ -214,7 +214,7 @@ a.work-item__title:hover::after {
   }
 
   .site h1 {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .section {

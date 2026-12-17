@@ -1,8 +1,7 @@
 import React from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router';
 import '../../App.css';
 import Thesis from '../pages/Thesis';
-import ThesisDemo from '../pages/ThesisDemo';
 
 const ThesisNav = () => (
   <nav className="thesis-navbar">
@@ -12,7 +11,6 @@ const ThesisNav = () => (
       </div>
       <ul className="thesis-nav-links">
         <li><Link to="/thesis">About</Link></li>
-        <li><Link to="/thesis/demo">Demo</Link></li>
         <li><Link to="/">← Back to Portfolio</Link></li>
       </ul>
     </div>
@@ -26,7 +24,6 @@ const ThesisApp = () => {
       <main className="thesis-content">
         <Routes>
           <Route path="/" element={<Thesis />} />
-          <Route path="/demo" element={<ThesisDemo />} />
         </Routes>
       </main>
       <footer className="thesis-footer">

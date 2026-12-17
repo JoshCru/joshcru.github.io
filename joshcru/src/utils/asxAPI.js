@@ -1,7 +1,9 @@
 // ASX Stock Data API Integration
 // Using Alpha Vantage API for real-time stock data
 
-const API_KEY = import.meta.env.VITE_ALPHA_VANTAGE_API_KEY || 'demo';
+// Alpha Vantage's public demo key. Never put a real key here: everything in this
+// folder is shipped to visitors' browsers, where anyone can read it.
+const API_KEY = 'demo';
 const BASE_URL = 'https://www.alphavantage.co/query';
 
 // Common ASX stocks for quick reference

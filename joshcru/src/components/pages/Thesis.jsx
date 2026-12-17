@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const Thesis = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -147,9 +146,6 @@ const Thesis = () => {
       <div className="thesis-links">
         <h2>Project Resources</h2>
         <div className="link-buttons">
-          <Link to="/thesis/demo" className="thesis-link-button demo-button">
-            🚀 Try Live Demo
-          </Link>
           <button className="thesis-link-button" disabled>
             📄 Research Paper (Coming Soon)
           </button>

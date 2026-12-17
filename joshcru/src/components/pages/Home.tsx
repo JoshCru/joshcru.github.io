@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import resumePdf from '../../JoshuaCruzado.pdf';
 // Shown at up to 184px; the build makes WebP copies from the original for each screen density.
 import profilePic from '../../image.png?w=368&format=webp&quality=80&imagetools';

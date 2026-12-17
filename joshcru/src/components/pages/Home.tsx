@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import resumePdf from '../../JoshuaCruzado.pdf';
-import profilePic from '../../image.png';
+// Shown at 112px; the build makes 1x, 2x and 3x WebP copies from the original.
+import profilePic from '../../image.png?w=224&format=webp&quality=80&imagetools';
+import profileSrcSet from '../../image.png?w=112;224;336&format=webp&quality=80&as=srcset&imagetools';
 import { contactLinks } from '../../data/links';
 import type { WorkItem } from '../../data/work';
 import WorkList from '../WorkList';
@@ -57,6 +59,8 @@ const Home = () => (
       <img
         className="hero__photo"
         src={profilePic}
+        srcSet={profileSrcSet}
+        sizes="112px"
         alt="Joshua Cruzado"
         width={112}
         height={112}

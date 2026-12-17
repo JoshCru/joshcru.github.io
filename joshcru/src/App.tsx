@@ -1,11 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
 import Home from './components/pages/Home';
 import Projects from './components/pages/Projects';
 import Contact from './components/pages/Contact';
-import ThesisApp from './components/thesis/ThesisApp';
-import RebalanceCalculator from './components/pages/RebalanceCalculator';
-import './App.css';
 import './styles/site.css';
+
+// The thesis and the rebalancer are large and rarely visited, so they (and the
+// old App.css they use) are only downloaded when someone opens them.
+const ThesisApp = lazy(() => import('./components/thesis/ThesisApp'));
+const RebalanceCalculator = lazy(() => import('./components/pages/RebalanceCalculator'));
 
 const SiteNav = () => (
   <header className="site-wrap site-nav">
@@ -25,13 +28,15 @@ const SiteFooter = () => (
 );
 
 const routes = (
-  <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/projects" element={<Projects />} />
-    <Route path="/contact" element={<Contact />} />
-    <Route path="/rebalance-calculator" element={<RebalanceCalculator />} />
-    <Route path="/thesis/*" element={<ThesisApp />} />
-  </Routes>
+  <Suspense fallback={null}>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/projects" element={<Projects />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/rebalance-calculator" element={<RebalanceCalculator />} />
+      <Route path="/thesis/*" element={<ThesisApp />} />
+    </Routes>
+  </Suspense>
 );
 
 const AppContent = () => {

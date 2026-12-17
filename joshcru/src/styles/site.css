@@ -196,3 +196,76 @@ a.work-item__title:hover {
     margin-top: 56px;
   }
 }
+
+/* Home header: photo beside name and intro */
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.hero__photo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg) !important;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.link-row {
+  align-items: center;
+}
+
+/* Skills: area on the left, list on the right */
+.skills {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.skills__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.skills dt {
+  color: var(--faint);
+}
+
+.skills dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero__photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .skills__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

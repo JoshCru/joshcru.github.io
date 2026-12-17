@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
+import '../../App.css';
 import Thesis from '../pages/Thesis';
 import ThesisDemo from '../pages/ThesisDemo';
 
